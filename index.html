@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مؤسسة بندر عنبر مشعل العنزي للمقاولات العامة</title>
+<meta name="description" content="مؤسسة بندر عنبر مشعل العنزي للمقاولات العامة: إنشاء المباني السكنية والتجارية، الأعمال الإنشائية، الترميم والتشطيبات، العزل، والأعمال الكهربائية والميكانيكية في المملكة العربية السعودية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --char-950:#0c0d10; --char-900:#14161b; --char-800:#1d2027; --char-700:#2a2e38;
+  --amber:#f5a524; --amber-2:#ffc65c; --amber-3:#d9860b;
+  --ink:#16181d; --muted:#6b7280; --line:#e8e6e1; --bg:#f6f5f2; --white:#fff;
+  --radius:20px;
+  --shadow:0 24px 50px -24px rgba(12,13,16,.35);
+  --grad:linear-gradient(135deg,var(--amber-2),var(--amber) 55%,var(--amber-3));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"Tajawal",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;overflow-x:hidden;font-size:1.03rem}
+h1,h2,h3,h4{font-family:"Cairo",sans-serif;line-height:1.35}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+.container{width:min(1200px,92%);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.7rem;border-radius:12px;font-weight:700;font-size:1rem;cursor:pointer;border:0;transition:transform .25s,box-shadow .25s,background .25s;font-family:"Cairo",sans-serif}
+.btn svg{width:20px;height:20px}
+.btn-amber{background:var(--grad);color:var(--char-950);box-shadow:0 12px 30px -10px rgba(245,165,36,.7)}
+.btn-amber:hover{transform:translateY(-3px);box-shadow:0 18px 40px -12px rgba(245,165,36,.9)}
+.btn-line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.25)}
+.btn-line:hover{border-color:var(--amber);color:var(--amber-2)}
+.btn-dark{background:var(--char-900);color:#fff}
+.btn-dark:hover{background:var(--char-700);transform:translateY(-2px)}
+
+/* hazard stripe */
+.stripe{height:8px;background:repeating-linear-gradient(-45deg,var(--amber) 0 18px,var(--char-950) 18px 36px)}
+
+/* topbar */
+.topbar{background:var(--char-950);color:#9ca3af;font-size:.85rem;padding:.45rem 0}
+.topbar .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.topbar b{color:var(--amber-2)}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(20,22,27,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06);transition:background .3s}
+header.nav.scrolled{background:rgba(12,13,16,.97)}
+.nav .container{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{display:flex;align-items:center;gap:.8rem;color:#fff}
+.brand-mark{width:48px;height:48px;border-radius:12px;background:var(--grad);display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(245,165,36,.8)}
+.brand-mark svg{width:28px;height:28px;color:var(--char-950)}
+.brand-text strong{display:block;font-family:"Cairo";font-size:1rem;line-height:1.25;font-weight:800}
+.brand-text small{color:var(--amber-2);font-size:.78rem}
+.nav-links{display:flex;gap:.2rem;list-style:none}
+.nav-links a{color:#d1d5db;padding:.5rem .85rem;border-radius:10px;font-size:.96rem;font-weight:500;transition:.2s}
+.nav-links a:hover,.nav-links a.active{color:var(--amber-2);background:rgba(255,255,255,.06)}
+.nav-cta{display:flex;align-items:center;gap:.6rem}
+.menu-btn{display:none;background:none;border:0;color:#fff;cursor:pointer;padding:.4rem}
+.menu-btn svg{width:28px;height:28px}
+
+/* hero */
+.hero{position:relative;background:var(--char-900);color:#fff;overflow:hidden;padding:5.5rem 0 0}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(700px 450px at 15% 20%,rgba(245,165,36,.18),transparent 60%),
+  radial-gradient(600px 400px at 90% 80%,rgba(245,165,36,.08),transparent 60%)}
+.hero .blueprint{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:80px 80px,80px 80px,16px 16px,16px 16px;mask-image:linear-gradient(180deg,#000 40%,transparent)}
+.hero .container{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:end}
+.hero-text{padding-bottom:6rem}
+.tag{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem 1rem;border-radius:8px;background:rgba(245,165,36,.12);border:1px solid rgba(245,165,36,.35);color:var(--amber-2);font-size:.88rem;font-weight:500;margin-bottom:1.4rem}
+.tag svg{width:16px;height:16px}
+.hero h1{font-size:clamp(2.2rem,4.8vw,3.8rem);font-weight:900;margin-bottom:1.2rem;letter-spacing:-.5px}
+.hero h1 .hl{color:var(--amber);position:relative;white-space:nowrap}
+.hero h1 .hl::after{content:"";position:absolute;right:0;left:0;bottom:.1em;height:.18em;background:var(--amber);opacity:.25;border-radius:4px}
+.hero p.lead{color:#c3c7cf;font-size:1.15rem;max-width:560px;margin-bottom:2rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.checks{display:grid;grid-template-columns:repeat(3,auto);gap:1.4rem;justify-content:start;color:#d1d5db;font-size:.95rem}
+.checks span{display:flex;align-items:center;gap:.45rem}
+.checks svg{width:20px;height:20px;color:var(--amber)}
+
+/* skyline illustration */
+.scene{position:relative;height:520px}
+.scene svg.city{position:absolute;bottom:0;right:0;width:100%;height:100%}
+.hook{transform-origin:top center;animation:swing 4s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+.trolley{animation:trolley 9s ease-in-out infinite}
+@keyframes trolley{0%,100%{transform:translateX(0)}50%{transform:translateX(-90px)}}
+.win{animation:flick 6s infinite}
+.win:nth-child(3n){animation-delay:-2s}.win:nth-child(4n){animation-delay:-4s}
+@keyframes flick{0%,100%{opacity:1}45%{opacity:.35}55%{opacity:1}}
+.badge-float{position:absolute;background:#fff;color:var(--ink);border-radius:14px;padding:.8rem 1rem;box-shadow:var(--shadow);display:flex;align-items:center;gap:.7rem;font-size:.88rem;animation:float 6s ease-in-out infinite}
+.badge-float .ic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:#fff4dd;color:var(--amber-3)}
+.badge-float .ic svg{width:22px;height:22px}
+.badge-float strong{display:block;font-family:"Cairo";font-size:.95rem}
+.badge-float small{color:var(--muted)}
+.bf1{top:60px;left:0}
+.bf2{bottom:120px;right:-10px;animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+/* stats band */
+.stats{background:var(--amber);position:relative}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:2.1rem 1.2rem;text-align:center;color:var(--char-950);border-inline-start:1px solid rgba(12,13,16,.15)}
+.stat:first-child{border:0}
+.stat b{display:block;font-family:"Cairo";font-size:2.4rem;font-weight:900;line-height:1.2}
+.stat span{font-weight:500;font-size:.95rem}
+
+/* sections */
+section{padding:6.5rem 0}
+.sec-head{max-width:700px;margin:0 auto 3.5rem;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;color:var(--amber-3);font-family:"Cairo";font-weight:700;font-size:.92rem;margin-bottom:.5rem}
+.eyebrow::before{content:"";width:28px;height:3px;background:var(--amber);border-radius:3px}
+.sec-head h2{font-size:clamp(1.8rem,3.3vw,2.6rem);font-weight:800;margin-bottom:.8rem}
+.sec-head p{color:var(--muted);font-size:1.06rem}
+
+/* about */
+.about .container{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-art{position:relative;aspect-ratio:1/1;max-width:520px;width:100%}
+.about-art .big{position:absolute;inset:0 0 18% 18%;border-radius:24px;background:linear-gradient(160deg,var(--char-800),var(--char-950));overflow:hidden}
+.about-art .big svg{position:absolute;inset:0;width:100%;height:100%}
+.about-art .small{position:absolute;left:0;bottom:0;width:48%;aspect-ratio:1/1;border-radius:24px;background:var(--grad);display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--char-950);text-align:center;padding:1rem;box-shadow:var(--shadow);border:8px solid var(--bg)}
+.about-art .small b{font-family:"Cairo";font-size:3rem;font-weight:900;line-height:1}
+.about-art .small span{font-weight:700}
+.about h2{font-size:clamp(1.8rem,3.2vw,2.5rem);font-weight:800;margin:.3rem 0 1rem}
+.about p{color:var(--muted);margin-bottom:1rem}
+.vm{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.6rem}
+.vm div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.3rem}
+.vm h4{display:flex;align-items:center;gap:.5rem;font-size:1.05rem;margin-bottom:.3rem}
+.vm h4 svg{width:22px;height:22px;color:var(--amber-3)}
+.vm p{font-size:.93rem;margin:0}
+
+/* services */
+.services{background:var(--char-900);color:#fff;position:relative;overflow:hidden}
+.services::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px}
+.services .container{position:relative}
+.services .sec-head p{color:#9ca3af}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.svc{position:relative;background:var(--char-800);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);padding:2rem;transition:.35s;overflow:hidden}
+.svc::after{content:attr(data-n);position:absolute;left:1.4rem;top:1rem;font-family:"Cairo";font-weight:900;font-size:3.6rem;color:rgba(255,255,255,.04);line-height:1}
+.svc:hover{transform:translateY(-8px);border-color:rgba(245,165,36,.5);background:var(--char-700)}
+.svc-ic{width:62px;height:62px;border-radius:16px;background:rgba(245,165,36,.12);color:var(--amber);display:grid;place-items:center;margin-bottom:1.3rem;transition:.35s}
+.svc:hover .svc-ic{background:var(--grad);color:var(--char-950)}
+.svc-ic svg{width:30px;height:30px}
+.svc h3{font-size:1.25rem;font-weight:700;margin-bottom:.5rem}
+.svc p{color:#a3a9b5;font-size:.96rem;margin-bottom:1rem}
+.svc ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem}
+.svc li{font-size:.8rem;background:rgba(255,255,255,.06);color:#d1d5db;padding:.2rem .7rem;border-radius:999px}
+.svc a{display:inline-flex;align-items:center;gap:.4rem;color:var(--amber-2);font-weight:700;margin-top:1.2rem;font-family:"Cairo";font-size:.95rem}
+.svc a svg{width:18px;height:18px;transition:transform .25s}
+.svc a:hover svg{transform:translateX(-5px)}
+
+/* sectors */
+.sectors-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.sector{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4;background:var(--char-900);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;transition:.35s}
+.sector svg.bg{position:absolute;inset:0;width:100%;height:100%;opacity:.9;transition:transform .6s}
+.sector:hover svg.bg{transform:scale(1.06)}
+.sector::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(12,13,16,.92));z-index:1}
+.sector > *:not(svg){position:relative;z-index:2}
+.sector h3{font-size:1.3rem;font-weight:800}
+.sector p{color:#c3c7cf;font-size:.9rem}
+.sector .chip{align-self:flex-start;background:var(--amber);color:var(--char-950);font-weight:700;font-size:.78rem;padding:.15rem .7rem;border-radius:6px;margin-bottom:.5rem}
+
+/* why */
+.why{background:#fff}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.why-item{display:flex;gap:1.1rem;padding:1.6rem;border-radius:18px;border:1px solid var(--line);background:var(--bg);transition:.3s}
+.why-item:hover{background:#fff;box-shadow:var(--shadow);transform:translateY(-4px);border-color:transparent}
+.why-item .ic{flex:none;width:54px;height:54px;border-radius:14px;background:var(--char-900);color:var(--amber);display:grid;place-items:center}
+.why-item .ic svg{width:26px;height:26px}
+.why-item h4{font-size:1.1rem;margin-bottom:.25rem}
+.why-item p{color:var(--muted);font-size:.93rem}
+
+/* process */
+.process-wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;counter-reset:s}
+.pstep{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.8rem 1.3rem 1.5rem;text-align:center;transition:.3s}
+.pstep:hover{border-color:var(--amber);transform:translateY(-5px);box-shadow:var(--shadow)}
+.pstep::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;right:50%;transform:translateX(50%);width:38px;height:38px;border-radius:10px;background:var(--grad);color:var(--char-950);font-family:"Cairo";font-weight:900;display:grid;place-items:center;box-shadow:0 0 0 6px var(--bg)}
+.pstep .ic{width:52px;height:52px;margin:0.6rem auto 1rem;color:var(--char-800)}
+.pstep h4{font-size:1.05rem;margin-bottom:.35rem}
+.pstep p{color:var(--muted);font-size:.9rem}
+.pstep:not(:last-child)::after{content:"";position:absolute;top:50%;left:-1rem;width:1rem;height:2px;background:repeating-linear-gradient(90deg,var(--amber) 0 4px,transparent 4px 8px)}
+
+/* quote */
+.quote{background:var(--char-900);color:#fff;position:relative;overflow:hidden}
+.quote::before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(245,165,36,.15),transparent 70%);top:-200px;right:-200px}
+.quote .container{position:relative;display:grid;grid-template-columns:.85fr 1.15fr;gap:3rem;align-items:start}
+.quote-info h2{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;margin:.3rem 0 1rem}
+.quote-info > p{color:#a3a9b5;margin-bottom:1.8rem}
+.cline{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:var(--char-800);border:1px solid rgba(255,255,255,.07);border-radius:14px;margin-bottom:.9rem;transition:.25s}
+a.cline:hover{border-color:var(--amber);transform:translateX(-4px)}
+.cline .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none;background:rgba(245,165,36,.12);color:var(--amber)}
+.cline .ic svg{width:22px;height:22px}
+.cline small{display:block;color:#9ca3af;font-size:.8rem}
+.cline strong{display:block;font-family:"Cairo"}
+.ltr{direction:ltr;unicode-bidi:plaintext}
+form.card{background:#fff;color:var(--ink);border-radius:24px;padding:2.4rem;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+form.card h3{font-size:1.4rem;font-weight:800;margin-bottom:.3rem}
+form.card > p{color:var(--muted);font-size:.93rem;margin-bottom:1.5rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.field{display:flex;flex-direction:column;gap:.35rem}
+.field.full{grid-column:1/-1}
+.field label{font-weight:700;font-size:.9rem;font-family:"Cairo"}
+.field input,.field select,.field textarea{font-family:inherit;font-size:.98rem;padding:.8rem 1rem;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);transition:.2s;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--amber);background:#fff;box-shadow:0 0 0 4px rgba(245,165,36,.18)}
+.field textarea{resize:vertical;min-height:110px}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-size:.9rem;color:#4b5563;grid-column:1/-1}
+.check input{margin-top:.4rem;accent-color:var(--amber-3);width:17px;height:17px}
+.check a{color:var(--amber-3);font-weight:700;cursor:pointer}
+form .btn{width:100%;justify-content:center;margin-top:.6rem;padding:1.05rem}
+.form-hint{text-align:center;color:var(--muted);font-size:.85rem;margin-top:.8rem}
+
+/* faq */
+.faq-list{max-width:840px;margin:auto;display:grid;gap:.9rem}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 1.5rem;transition:.3s}
+details[open]{box-shadow:var(--shadow);border-color:transparent}
+summary{list-style:none;cursor:pointer;padding:1.2rem 0;font-weight:700;font-family:"Cairo";display:flex;justify-content:space-between;align-items:center;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:9px;background:var(--char-900);color:var(--amber);display:grid;place-items:center;font-size:1.3rem;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg);background:var(--amber);color:var(--char-950)}
+details p{color:var(--muted);padding-bottom:1.3rem}
+
+/* legal */
+.legal{background:#fff}
+.legal .container{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:2.2rem}
+.panel h3{font-size:1.35rem;font-weight:800;margin-bottom:.4rem;display:flex;align-items:center;gap:.6rem}
+.panel h3 svg{width:28px;height:28px;color:var(--amber-3)}
+.panel > p{color:var(--muted);margin-bottom:1.4rem;font-size:.95rem}
+.c-steps{list-style:none;counter-reset:c;display:grid;gap:1rem}
+.c-steps li{counter-increment:c;display:flex;gap:1rem;align-items:flex-start;font-size:.95rem;color:#374151}
+.c-steps li::before{content:counter(c);flex:none;width:32px;height:32px;border-radius:9px;background:var(--char-900);color:var(--amber);display:grid;place-items:center;font-family:"Cairo";font-weight:800}
+.c-steps a{color:var(--amber-3);font-weight:700}
+.data-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.data-table tr{border-bottom:1px solid var(--line)}
+.data-table tr:last-child{border:0}
+.data-table th{text-align:right;color:var(--muted);font-weight:500;padding:.75rem 0;width:42%;vertical-align:top}
+.data-table td{padding:.75rem 0;font-weight:700}
+.data-table td .ltr{display:inline-block}
+.ok{display:inline-flex;align-items:center;gap:.3rem;background:#e7f8ef;color:#15803d;padding:.05rem .6rem;border-radius:999px;font-size:.78rem;margin-inline-start:.4rem}
+
+/* cta */
+.cta{padding:0 0 6.5rem;background:#fff}
+.cta-inner{background:var(--grad);border-radius:28px;padding:3.2rem 3.5rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;position:relative;overflow:hidden}
+.cta-inner::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(12,13,16,.05) 0 20px,transparent 20px 40px)}
+.cta-inner > *{position:relative}
+.cta-inner h2{font-size:clamp(1.5rem,2.8vw,2.2rem);font-weight:900;color:var(--char-950)}
+.cta-inner p{color:var(--char-800);font-weight:500}
+
+/* footer */
+footer{background:var(--char-950);color:#9ca3af;padding:4.5rem 0 0;font-size:.95rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:3rem}
+footer h4{color:#fff;font-size:1.05rem;margin-bottom:1.1rem}
+footer ul{list-style:none;display:grid;gap:.55rem}
+footer ul a,footer ul button{color:#9ca3af;transition:.2s;background:none;border:0;font:inherit;cursor:pointer;text-align:right}
+footer ul a:hover,footer ul button:hover{color:var(--amber-2)}
+footer .brand{margin-bottom:1rem}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.08);padding:1.4rem 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.86rem}
+
+/* floating */
+.wa-float{position:fixed;bottom:24px;left:24px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.7);transition:transform .25s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:32px;height:32px}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:ring 2s infinite}
+@keyframes ring{to{transform:scale(1.6);opacity:0}}
+.to-top{position:fixed;bottom:24px;right:24px;z-index:60;width:48px;height:48px;border-radius:12px;background:var(--amber);color:var(--char-950);border:0;display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top svg{width:22px;height:22px}
+
+/* modal */
+dialog{border:0;border-radius:22px;max-width:760px;width:92%;max-height:85vh;padding:0;box-shadow:0 40px 100px -20px rgba(0,0,0,.5);margin:auto}
+dialog::backdrop{background:rgba(12,13,16,.72);backdrop-filter:blur(4px)}
+.modal-head{position:sticky;top:0;background:var(--char-900);color:#fff;padding:1.2rem 1.8rem;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid var(--amber)}
+.modal-head h3{font-size:1.2rem}
+.modal-head button{background:rgba(255,255,255,.1);border:0;color:#fff;width:38px;height:38px;border-radius:10px;font-size:1.4rem;cursor:pointer}
+.modal-body{padding:1.8rem;color:#374151;font-size:.96rem}
+.modal-body h4{margin:1.2rem 0 .4rem;color:var(--char-900)}
+.modal-body ul{padding-right:1.3rem}
+.modal-body .upd{color:var(--muted);font-size:.85rem}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1024px){
+  .hero .container,.about .container,.quote .container,.legal .container{grid-template-columns:1fr}
+  .hero-text{padding-bottom:1rem}
+  .scene{height:420px;max-width:560px;width:100%;margin:auto}
+  .svc-grid,.why-grid{grid-template-columns:1fr 1fr}
+  .sectors-grid{grid-template-columns:1fr 1fr}
+  .process-wrap{grid-template-columns:1fr 1fr 1fr;row-gap:2.2rem}
+  .pstep::after{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .about-art{margin:auto}
+}
+@media (max-width:860px){
+  .nav-links{position:fixed;top:78px;right:0;left:0;flex-direction:column;background:var(--char-950);padding:1rem 4%;gap:.2rem;transform:translateY(-130%);transition:transform .35s;z-index:-1}
+  .nav-links.open{transform:none}
+  .nav-links a{display:block;padding:.8rem 1rem}
+  .menu-btn{display:block}
+  .nav-cta .btn{display:none}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-inline-start:0}
+  .stat:nth-child(n+3){border-top:1px solid rgba(12,13,16,.15)}
+  .checks{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  section{padding:4.5rem 0}
+  .hero{padding-top:3.5rem}
+  .svc-grid,.why-grid,.form-grid,.foot-grid,.vm{grid-template-columns:1fr}
+  .process-wrap{grid-template-columns:1fr}
+  .sectors-grid{grid-template-columns:1fr 1fr;gap:.9rem}
+  .sector{padding:1rem}
+  .sector h3{font-size:1.05rem}.sector p{display:none}
+  .cta-inner{flex-direction:column;text-align:center;padding:2.4rem 1.6rem}
+  .scene{height:340px}
+  .bf1{left:0;top:10px}.bf2{right:0;bottom:90px}
+  form.card,.panel{padding:1.6rem}
+  .topbar .container{justify-content:center;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span>الرقم الوطني الموحد للمنشأة: <b>7039961516</b></span>
+    <span>منشأة سعودية مسجّلة – مؤسسة فردية – سجل رئيسي</span>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="container">
+    <a href="#home" class="brand" aria-label="الرئيسية">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>
+      </div>
+      <div class="brand-text">
+        <strong>مؤسسة بندر عنبر مشعل العنزي</strong>
+        <small>للمقاولات العامة</small>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active">الرئيسية</a></li>
+      <li><a href="#about">من نحن</a></li>
+      <li><a href="#services">خدماتنا</a></li>
+      <li><a href="#sectors">مجالات العمل</a></li>
+      <li><a href="#process">آلية العمل</a></li>
+      <li><a href="#faq">الأسئلة الشائعة</a></li>
+      <li><a href="#quote">تواصل معنا</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#quote" class="btn btn-amber">اطلب عرض سعر</a>
+      <button class="menu-btn" id="menuBtn" aria-label="القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home" style="padding-bottom:0">
+  <div class="blueprint"></div>
+  <div class="container">
+    <div class="hero-text reveal">
+      <div class="tag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        مقاول معتمد بسجل تجاري ساري
+      </div>
+      <h1>نبني <span class="hl">بإتقان</span><br>ونسلّم بثقة والتزام</h1>
+      <p class="lead">من حفر الأساسات إلى آخر لمسة تشطيب، ننفّذ مشاريعكم السكنية والتجارية بجودة عالية، وبمواد معتمدة، وجدول زمني واضح، وإشراف هندسي في كل مرحلة.</p>
+      <div class="hero-actions">
+        <a href="#quote" class="btn btn-amber">
+          اطلب معاينة مجانية
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </a>
+        <a href="#services" class="btn btn-line">تعرّف على خدماتنا</a>
+      </div>
+      <div class="checks">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg> معاينة وتسعير مجاني</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg> عقود موثّقة</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg> ضمان على الأعمال</span>
+      </div>
+    </div>
+
+    <div class="scene reveal" aria-hidden="true">
+      <svg class="city" viewBox="0 0 560 520" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <linearGradient id="bA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f343f"/><stop offset="1" stop-color="#1d2027"/></linearGradient>
+          <linearGradient id="bB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a404d"/><stop offset="1" stop-color="#22262e"/></linearGradient>
+        </defs>
+        <!-- back buildings -->
+        <rect x="20" y="250" width="90" height="270" fill="#1a1d23"/>
+        <rect x="430" y="210" width="110" height="310" fill="#1a1d23"/>
+        <!-- main tower (under construction) -->
+        <rect x="180" y="150" width="170" height="370" fill="url(#bB)"/>
+        <g fill="#f5a524">
+          <rect class="win" x="198" y="175" width="22" height="16" rx="2"/><rect class="win" x="232" y="175" width="22" height="16" rx="2" opacity=".4"/><rect class="win" x="266" y="175" width="22" height="16" rx="2"/><rect class="win" x="300" y="175" width="22" height="16" rx="2" opacity=".4"/>
+          <rect class="win" x="198" y="215" width="22" height="16" rx="2" opacity=".4"/><rect class="win" x="232" y="215" width="22" height="16" rx="2"/><rect class="win" x="266" y="215" width="22" height="16" rx="2" opacity=".4"/><rect class="win" x="300" y="215" width="22" height="16" rx="2"/>
+          <rect class="win" x="198" y="255" width="22" height="16" rx="2"/><rect class="win" x="232" y="255" width="22" height="16" rx="2"/><rect class="win" x="266" y="255" width="22" height="16" rx="2" opacity=".4"/><rect class="win" x="300" y="255" width="22" height="16" rx="2"/>
+          <rect class="win" x="198" y="295" width="22" height="16" rx="2" opacity=".4"/><rect class="win" x="232" y="295" width="22" height="16" rx="2"/><rect class="win" x="266" y="295" width="22" height="16" rx="2"/><rect class="win" x="300" y="295" width="22" height="16" rx="2" opacity=".4"/>
+          <rect class="win" x="198" y="335" width="22" height="16" rx="2"/><rect class="win" x="232" y="335" width="22" height="16" rx="2" opacity=".4"/><rect class="win" x="266" y="335" width="22" height="16" rx="2"/><rect class="win" x="300" y="335" width="22" height="16" rx="2"/>
+          <rect class="win" x="198" y="375" width="22" height="16" rx="2"/><rect class="win" x="232" y="375" width="22" height="16" rx="2"/><rect class="win" x="266" y="375" width="22" height="16" rx="2" opacity=".4"/><rect class="win" x="300" y="375" width="22" height="16" rx="2"/>
+        </g>
+        <!-- scaffolding on top -->
+        <g stroke="#f5a524" stroke-width="2" fill="none" opacity=".85">
+          <path d="M180 150V95h170v55M180 122h170M215 95v55M250 95v55M285 95v55M320 95v55"/>
+          <path d="M180 150l35-28M215 150l35-28M250 150l35-28M285 150l35-28M320 150l30-24" opacity=".5"/>
+        </g>
+        <!-- side building -->
+        <rect x="370" y="290" width="90" height="230" fill="url(#bA)"/>
+        <g fill="#454b59"><rect x="384" y="306" width="18" height="24"/><rect x="414" y="306" width="18" height="24"/><rect x="384" y="346" width="18" height="24"/><rect x="414" y="346" width="18" height="24"/><rect x="384" y="386" width="18" height="24"/><rect x="414" y="386" width="18" height="24"/></g>
+        <rect x="60" y="330" width="100" height="190" fill="url(#bA)"/>
+        <g fill="#454b59"><rect x="74" y="348" width="16" height="22"/><rect x="102" y="348" width="16" height="22"/><rect x="130" y="348" width="16" height="22"/><rect x="74" y="388" width="16" height="22"/><rect x="102" y="388" width="16" height="22"/><rect x="130" y="388" width="16" height="22"/></g>
+        <!-- tower crane -->
+        <g>
+          <rect x="128" y="30" width="16" height="490" fill="none" stroke="#f5a524" stroke-width="3"/>
+          <path d="M128 30l16 25M144 55l-16 25M128 80l16 25M144 105l-16 25M128 130l16 25M144 155l-16 25M128 180l16 25M144 205l-16 25M128 230l16 25M144 255l-16 25M128 280l16 25M144 305l-16 25M128 330l16 25M144 355l-16 25M128 380l16 25M144 405l-16 25M128 430l16 25M144 455l-16 25M128 480l16 25" stroke="#f5a524" stroke-width="1.6" opacity=".8"/>
+          <rect x="40" y="22" width="420" height="12" fill="#f5a524"/>
+          <path d="M40 34l20-12M80 34l20-12M120 34l20-12M160 34l20-12M200 34l20-12M240 34l20-12M280 34l20-12M320 34l20-12M360 34l20-12M400 34l20-12M440 34l20-12" stroke="#14161b" stroke-width="2"/>
+          <rect x="40" y="34" width="50" height="22" fill="#2a2e38"/>
+          <path d="M136 0v22" stroke="#f5a524" stroke-width="3"/><path d="M136 2L60 22M136 2L440 22" stroke="#f5a524" stroke-width="1.5"/>
+          <rect x="146" y="40" width="26" height="22" rx="3" fill="#ffc65c"/>
+          <g class="trolley">
+            <rect x="380" y="34" width="22" height="8" fill="#ffc65c"/>
+            <g class="hook" style="transform-box:fill-box">
+              <path d="M391 42v130" stroke="#d1d5db" stroke-width="1.5"/>
+              <path d="M391 172c-8 0-8 12 0 12s8-6 4-8" stroke="#d1d5db" stroke-width="2.5" fill="none"/>
+              <rect x="361" y="186" width="60" height="18" fill="#f5a524"/>
+              <path d="M361 195h60" stroke="#14161b" stroke-width="1.5"/>
+            </g>
+          </g>
+        </g>
+        <!-- ground -->
+        <rect x="0" y="512" width="560" height="8" fill="#f5a524"/>
+      </svg>
+      <div class="badge-float bf1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M6 20V8l6-4 6 4v12"/><path d="M10 12h4M10 16h4"/></svg></div>
+        <div><strong>إشراف هندسي</strong><small>في كل مراحل التنفيذ</small></div>
+      </div>
+      <div class="badge-float bf2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div><strong>التزام بالمواعيد</strong><small>جدول زمني مكتوب في العقد</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="stripe"></div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="container">
+    <div class="stats-grid reveal">
+      <div class="stat"><b data-count="9">0</b><span>تخصصات في المقاولات والتشطيب</span></div>
+      <div class="stat"><b data-count="48" data-suffix=" ساعة">0</b><span>لترتيب موعد المعاينة</span></div>
+      <div class="stat"><b data-count="100" data-suffix="٪">0</b><span>مواد معتمدة ومطابقة للمواصفات</span></div>
+      <div class="stat"><b data-count="0" data-suffix=" ر.س">0</b><span>تكلفة المعاينة والتسعير</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-art reveal" aria-hidden="true">
+      <div class="big">
+        <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+          <g stroke="rgba(245,165,36,.5)" fill="none" stroke-width="1.5">
+            <rect x="80" y="90" width="240" height="240"/>
+            <path d="M80 170h240M80 250h240M160 90v240M240 90v240"/>
+            <path d="M80 90l80 80M240 90l80 80M80 250l80 80M240 250l80 80" stroke-dasharray="6 6"/>
+            <circle cx="200" cy="210" r="40"/>
+          </g>
+          <g fill="rgba(255,255,255,.55)" font-family="Cairo" font-size="13">
+            <text x="200" y="78" text-anchor="middle">12.00 م</text>
+            <text x="64" y="215" text-anchor="middle" transform="rotate(-90 64 215)">12.00 م</text>
+          </g>
+          <path d="M80 70h240M80 64v12M320 64v12" stroke="rgba(255,255,255,.4)"/>
+          <path d="M60 90v240M54 90h12M54 330h12" stroke="rgba(255,255,255,.4)"/>
+        </svg>
+      </div>
+      <div class="small"><b>2024</b><span>عام التأسيس</span></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">من نحن</span>
+      <h2>شريكك الموثوق في البناء والتشييد</h2>
+      <p>مؤسسة بندر عنبر مشعل العنزي للمقاولات العامة منشأة سعودية مسجّلة، تقدّم خدمات المقاولات العامة من الإنشاء إلى التشطيب للأفراد والشركات والجهات.</p>
+      <p>نعمل بفريق من المهندسين والفنيين ذوي الخبرة، ونلتزم بكود البناء السعودي ومعايير السلامة المهنية، لنسلّم مشاريع تدوم وتحقق تطلعات عملائنا.</p>
+      <div class="vm">
+        <div>
+          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg> رؤيتنا</h4>
+          <p>أن نكون من المقاولين الموثوقين في المنطقة بجودة التنفيذ والالتزام.</p>
+        </div>
+        <div>
+          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> رسالتنا</h4>
+          <p>تنفيذ مشاريع آمنة ومتقنة بشفافية في التكلفة والوقت، تُسهم في تنمية الوطن.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">خدماتنا</span>
+      <h2>حلول مقاولات متكاملة تحت سقف واحد</h2>
+      <p>نغطي جميع مراحل المشروع، فلا تحتاج إلى التنسيق بين أكثر من مقاول.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal" data-n="01">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/></svg></div>
+        <h3>إنشاء المباني</h3>
+        <p>تنفيذ المباني السكنية والتجارية والفلل من الأساسات حتى التسليم.</p>
+        <ul><li>فلل</li><li>عمائر</li><li>مجمعات تجارية</li><li>مستودعات</li></ul>
+        <a href="#quote" data-service="إنشاء المباني">اطلب الخدمة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+      </article>
+      <article class="svc reveal" data-n="02">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h16M6 20V10M18 20V10M4 10h16M8 10V6h8v4"/><path d="M10 14h4"/></svg></div>
+        <h3>الأعمال الإنشائية (العظم)</h3>
+        <p>الحفر، والقواعد، والخرسانة المسلحة، والأعمدة، والأسقف، وأعمال البلوك.</p>
+        <ul><li>خرسانة</li><li>حديد تسليح</li><li>بلوك</li><li>حفر وردم</li></ul>
+        <a href="#quote" data-service="الأعمال الإنشائية (العظم)">اطلب الخدمة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+      </article>
+      <article class="svc reveal" data-n="03">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 4H6a2 2 0 00-2 2v3a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2z"/><path d="M12 11v3M10 14h4v7h-4z"/></svg></div>
+        <h3>التشطيبات الداخلية والخارجية</h3>
+        <p>لياسة، ودهانات، وبلاط ورخام، وجبس، وواجهات حجر وكلادينج.</p>
+        <ul><li>دهانات</li><li>بلاط ورخام</li><li>جبس بورد</li><li>واجهات</li></ul>
+        <a href="#quote" data-service="التشطيبات الداخلية والخارجية">اطلب الخدمة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+      </article>
+      <article class="svc reveal" data-n="04">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+        <h3>الترميم والصيانة</h3>
+        <p>ترميم المباني القائمة وإعادة تأهيلها، ومعالجة التشققات والتسربات.</p>
+        <ul><li>ترميم</li><li>معالجة شروخ</li><li>إعادة تأهيل</li><li>صيانة دورية</li></ul>
+        <a href="#quote" data-service="الترميم والصيانة">اطلب الخدمة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+      </article>
+      <article class="svc reveal" data-n="05">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.7C9 7 6 10.2 6 14a6 6 0 0012 0c0-3.8-3-7-6-11.3z"/><path d="M9 15a3 3 0 003 3"/></svg></div>
+        <h3>العزل المائي والحراري</h3>
+        <p>عزل الأسطح والخزانات والحمامات والأساسات بمواد معتمدة وضمان.</p>
+        <ul><li>عزل أسطح</li><li>خزانات</li><li>أساسات</li><li>فوم</li></ul>
+        <a href="#quote" data-service="العزل المائي والحراري">اطلب الخدمة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+      </article>
+      <article class="svc reveal" data-n="06">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></div>
+        <h3>الأعمال الكهربائية والميكانيكية</h3>
+        <p>تمديدات الكهرباء والسباكة والتكييف وأنظمة الصرف وفق المواصفات.</p>
+        <ul><li>كهرباء</li><li>سباكة</li><li>تكييف</li><li>صرف صحي</li></ul>
+        <a href="#quote" data-service="الأعمال الكهربائية والميكانيكية">اطلب الخدمة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORS -->
+<section id="sectors">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">مجالات العمل</span>
+      <h2>نخدم مختلف أنواع المشاريع</h2>
+      <p>خبرة في التعامل مع متطلبات كل قطاع ومعاييره الخاصة.</p>
+    </div>
+    <div class="sectors-grid">
+      <div class="sector reveal">
+        <svg class="bg" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#23262e"/><path d="M40 400V230l110-80 110 80v170" fill="#2f343f"/><path d="M40 230l110-80 110 80" stroke="#f5a524" stroke-width="5" fill="none"/><rect x="125" y="300" width="50" height="100" fill="#f5a524" opacity=".85"/><rect x="70" y="260" width="36" height="36" fill="#ffc65c" opacity=".55"/><rect x="194" y="260" width="36" height="36" fill="#ffc65c" opacity=".55"/></svg>
+        <span class="chip">سكني</span><h3>الفلل والمنازل</h3><p>بناء فلل ومنازل خاصة بتصاميم عصرية.</p>
+      </div>
+      <div class="sector reveal">
+        <svg class="bg" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#23262e"/><rect x="50" y="120" width="200" height="280" fill="#2f343f"/><rect x="50" y="120" width="200" height="40" fill="#f5a524" opacity=".85"/><g fill="#ffc65c" opacity=".5"><rect x="70" y="190" width="70" height="60"/><rect x="160" y="190" width="70" height="60"/><rect x="70" y="270" width="70" height="60"/></g><rect x="160" y="270" width="70" height="130" fill="#14161b"/></svg>
+        <span class="chip">تجاري</span><h3>المحلات والمعارض</h3><p>معارض ومحلات تجارية ومكاتب إدارية.</p>
+      </div>
+      <div class="sector reveal">
+        <svg class="bg" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#23262e"/><g fill="#2f343f"><rect x="40" y="140" width="60" height="260"/><rect x="120" y="80" width="70" height="320"/><rect x="210" y="180" width="55" height="220"/></g><g fill="#ffc65c" opacity=".55"><rect x="55" y="160" width="12" height="12"/><rect x="75" y="160" width="12" height="12"/><rect x="55" y="190" width="12" height="12"/><rect x="135" y="100" width="14" height="14"/><rect x="160" y="100" width="14" height="14"/><rect x="135" y="130" width="14" height="14"/><rect x="160" y="160" width="14" height="14"/><rect x="222" y="200" width="12" height="12"/><rect x="242" y="230" width="12" height="12"/></g><path d="M0 400h300" stroke="#f5a524" stroke-width="10"/></svg>
+        <span class="chip">عمائر</span><h3>العمائر السكنية</h3><p>عمائر وشقق استثمارية متعددة الأدوار.</p>
+      </div>
+      <div class="sector reveal">
+        <svg class="bg" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#23262e"/><path d="M30 400V220l80-50v50l80-50v50l80-50v230z" fill="#2f343f"/><rect x="230" y="120" width="22" height="100" fill="#3a404d"/><g fill="#f5a524" opacity=".85"><rect x="60" y="320" width="50" height="80"/><rect x="150" y="320" width="50" height="80"/></g><circle cx="241" cy="105" r="12" fill="#ffc65c" opacity=".3"/></svg>
+        <span class="chip">صناعي</span><h3>المستودعات والورش</h3><p>هناجر ومستودعات ومنشآت صناعية.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">لماذا تختارنا</span>
+      <h2>التزام حقيقي في كل متر نبنيه</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div><h4>جودة مضمونة</h4><p>مواد معتمدة من موردين موثوقين، واختبارات جودة في كل مرحلة.</p></div></div>
+      <div class="why-item reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h4>التزام بالمواعيد</h4><p>جدول زمني مكتوب في العقد، ومتابعة يومية لسير الأعمال.</p></div></div>
+      <div class="why-item reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><div><h4>أسعار شفافة</h4><p>جدول كميات وتسعير تفصيلي واضح، بلا تكاليف مخفية.</p></div></div>
+      <div class="why-item reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M6 20V8l6-4 6 4v12"/><path d="M10 12h4M10 16h4"/></svg></div><div><h4>إشراف هندسي</h4><p>متابعة من مهندسين مختصين لضمان مطابقة المخططات والكود السعودي.</p></div></div>
+      <div class="why-item reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M4.9 4.9l2.8 2.8M2 12h4M19.1 4.9l-2.8 2.8M22 12h-4"/><path d="M5 20a7 7 0 0114 0z"/></svg></div><div><h4>سلامة أولاً</h4><p>تطبيق اشتراطات السلامة المهنية في المواقع لحماية العمال والجوار.</p></div></div>
+      <div class="why-item reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7L9 18l-5-5"/><circle cx="12" cy="12" r="10" opacity=".3"/></svg></div><div><h4>ضمان بعد التسليم</h4><p>ضمان مكتوب على الأعمال المنفّذة، ودعم ومتابعة بعد التسليم.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">آلية العمل</span>
+      <h2>من المعاينة إلى استلام المفتاح</h2>
+      <p>خطوات منظّمة وواضحة تجعل مشروعك تحت السيطرة من البداية.</p>
+    </div>
+    <div class="process-wrap">
+      <div class="pstep reveal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><h4>معاينة الموقع</h4><p>زيارة مجانية للموقع ودراسة المخططات والمتطلبات.</p></div>
+      <div class="pstep reveal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><h4>عرض سعر تفصيلي</h4><p>جدول كميات وأسعار ومواصفات ومدة تنفيذ مكتوبة.</p></div>
+      <div class="pstep reveal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><h4>توقيع العقد</h4><p>عقد موثّق يحدد النطاق والدفعات والضمانات.</p></div>
+      <div class="pstep reveal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 20h20M5 20V9l7-5 7 5v11"/><path d="M9 20v-5h6v5"/></svg><h4>التنفيذ والإشراف</h4><p>تنفيذ وفق الجدول مع تقارير دورية بصور الإنجاز.</p></div>
+      <div class="pstep reveal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L21 2M17 6l3 3M14 9l2 2"/></svg><h4>التسليم والضمان</h4><p>استلام نهائي بعد الفحص، مع ضمان مكتوب على الأعمال.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote" id="quote">
+  <div class="container">
+    <div class="quote-info reveal">
+      <span class="eyebrow">اطلب عرض سعر</span>
+      <h2>لديك مشروع؟ دعنا نبنيه معاً</h2>
+      <p>أرسل تفاصيل مشروعك وسنتواصل معك لترتيب موعد معاينة مجانية خلال 48 ساعة.</p>
+      <a class="cline" data-wa href="#">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.2 1.4z"/></svg></div>
+        <div><small>واتساب / جوال</small><strong class="ltr" data-phone-text></strong></div>
+      </a>
+      <a class="cline" data-mail href="#">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <div><small>البريد الإلكتروني</small><strong class="ltr" data-email-text></strong></div>
+      </a>
+      <div class="cline">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><small>العنوان</small><strong data-address-text></strong></div>
+      </div>
+      <div class="cline">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div><small>ساعات العمل</small><strong>السبت – الخميس، 8 صباحاً – 6 مساءً</strong></div>
+      </div>
+    </div>
+
+    <form class="card reveal" id="quoteForm" novalidate>
+      <h3>نموذج طلب عرض سعر</h3>
+      <p>الحقول المعلّمة بـ * مطلوبة. سيصلنا طلبك مباشرة عبر واتساب.</p>
+      <div class="form-grid">
+        <div class="field"><label for="qName">الاسم الكامل *</label><input id="qName" required placeholder="مثال: عبدالله الشمري"></div>
+        <div class="field"><label for="qPhone">رقم الجوال *</label><input id="qPhone" type="tel" required placeholder="05XXXXXXXX" dir="ltr" style="text-align:right"></div>
+        <div class="field">
+          <label for="qService">نوع الخدمة *</label>
+          <select id="qService" required>
+            <option value="">اختر الخدمة</option>
+            <option>إنشاء المباني</option>
+            <option>الأعمال الإنشائية (العظم)</option>
+            <option>التشطيبات الداخلية والخارجية</option>
+            <option>الترميم والصيانة</option>
+            <option>العزل المائي والحراري</option>
+            <option>الأعمال الكهربائية والميكانيكية</option>
+            <option>تسليم مفتاح (كامل المشروع)</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qType">نوع المشروع</label>
+          <select id="qType">
+            <option value="">اختر النوع</option>
+            <option>فيلا / منزل</option><option>عمارة سكنية</option><option>محل / معرض تجاري</option><option>مستودع / ورشة</option><option>أخرى</option>
+          </select>
+        </div>
+        <div class="field"><label for="qCity">المدينة / الحي *</label><input id="qCity" required placeholder="مثال: حائل – حي النقرة"></div>
+        <div class="field"><label for="qArea">المساحة التقريبية (م²)</label><input id="qArea" type="number" min="1" placeholder="مثال: 400" dir="ltr" style="text-align:right"></div>
+        <div class="field full"><label for="qDesc">تفاصيل المشروع *</label><textarea id="qDesc" required placeholder="صف المشروع: عدد الأدوار، هل توجد مخططات معتمدة، الموعد المتوقع للبدء..."></textarea></div>
+        <label class="check"><input type="checkbox" id="qAgree"><span>أوافق على <a data-open="terms">الشروط والأحكام</a> و<a data-open="privacy">سياسة الخصوصية</a>.</span></label>
+      </div>
+      <button type="submit" class="btn btn-amber">
+        إرسال الطلب عبر واتساب
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
+      </button>
+      <p class="form-hint" id="qHint">سيتم فتح واتساب برسالة جاهزة تحتوي على تفاصيل طلبك.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">الأسئلة الشائعة</span>
+      <h2>كل ما تريد معرفته قبل البدء</h2>
+    </div>
+    <div class="faq-list">
+      <details class="reveal" open><summary>هل المعاينة وعرض السعر مجانيان؟</summary><p>نعم، نزور موقع المشروع وندرس المخططات ونقدّم عرض سعر تفصيلياً مكتوباً دون أي تكلفة أو التزام عليك.</p></details>
+      <details class="reveal"><summary>هل تنفّذون المشروع كاملاً (تسليم مفتاح)؟</summary><p>نعم، يمكننا تنفيذ المشروع من الحفر والأساسات حتى التشطيب النهائي والتسليم، أو تنفيذ مرحلة محددة فقط حسب رغبتك.</p></details>
+      <details class="reveal"><summary>كيف يتم الدفع؟</summary><p>يُقسَّم الدفع على دفعات مرتبطة بمراحل الإنجاز الفعلية كما يحددها العقد، ويصدر سند أو فاتورة لكل دفعة.</p></details>
+      <details class="reveal"><summary>هل يوجد ضمان على الأعمال؟</summary><p>نعم، نقدّم ضماناً مكتوباً على الأعمال المنفّذة تختلف مدته حسب نوع العمل (إنشائي، عزل، تشطيبات)، ويُذكر تفصيلياً في العقد.</p></details>
+      <details class="reveal"><summary>هل تساعدون في استخراج التصاريح؟</summary><p>نساعدك في متابعة متطلبات رخص البناء والتنسيق مع المكتب الهندسي المصمم والمشرف على المشروع.</p></details>
+      <details class="reveal"><summary>ما المناطق التي تعملون بها؟</summary><p>نعمل بشكل رئيسي في مدينة حائل وما حولها، ويمكن دراسة المشاريع في المناطق الأخرى حسب حجمها.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- LEGAL -->
+<section class="legal" id="legal">
+  <div class="container">
+    <div class="panel reveal">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><path d="M12 7v4M12 14h.01"/></svg> الشكاوى والملاحظات</h3>
+      <p>رضاك أولويتنا، ونستقبل ملاحظاتك بكل اهتمام.</p>
+      <ol class="c-steps">
+        <li><span>أرسل ملاحظتك عبر البريد <a data-mail data-email-text href="#"></a> أو عبر الواتساب، مع ذكر رقم العقد وتفاصيل الملاحظة.</span></li>
+        <li><span>نؤكد الاستلام ونرد عليك خلال <strong>3 أيام عمل</strong> كحد أقصى، مع زيارة للموقع عند الحاجة.</span></li>
+        <li><span>في حال عدم الرضا، يحق لك التصعيد إلى وزارة التجارة عبر <a href="https://mc.gov.sa" target="_blank" rel="noopener">«بلاغ تجاري»</a>.</span></li>
+      </ol>
+    </div>
+    <div class="panel reveal" id="contact">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h4"/></svg> البيانات الرسمية</h3>
+      <p>بيانات المنشأة كما هي في السجل التجاري.</p>
+      <table class="data-table">
+        <tr><th>اسم المنشأة</th><td>مؤسسة بندر عنبر مشعل العنزي للمقاولات العامة</td></tr>
+        <tr><th>نوع الكيان</th><td>مؤسسة فردية – سجل رئيسي</td></tr>
+        <tr><th>الرقم الوطني الموحد</th><td><span class="ltr">7039961516</span><span class="ok">● نشط</span></td></tr>
+        <tr><th>تاريخ القيد</th><td>1446/06/11هـ – 2024/12/12م</td></tr>
+        <tr><th>النشاط</th><td>المقاولات العامة للمباني</td></tr>
+        <tr><th>العنوان</th><td data-address-text></td></tr>
+        <tr><th>الجوال / واتساب</th><td><span class="ltr" data-phone-text></span></td></tr>
+        <tr><th>البريد الإلكتروني</th><td><span class="ltr" data-email-text></span></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <div>
+        <h2>ابدأ مشروعك اليوم بمعاينة مجانية</h2>
+        <p>تواصل معنا الآن، ودع فريقنا يحوّل مخططك إلى واقع.</p>
+      </div>
+      <a data-wa href="#" class="btn btn-dark">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.2 1.4z"/></svg>
+        تواصل عبر واتساب
+      </a>
+    </div>
+  </div>
+</div>
+<div class="stripe"></div>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="#home" class="brand">
+          <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></div>
+          <div class="brand-text"><strong>مؤسسة بندر عنبر مشعل العنزي</strong><small>للمقاولات العامة</small></div>
+        </a>
+        <p>مقاولات عامة للمباني، من الإنشاء إلى التشطيب، بجودة عالية والتزام بالمواعيد.</p>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <ul><li><a href="#about">من نحن</a></li><li><a href="#services">خدماتنا</a></li><li><a href="#process">آلية العمل</a></li><li><a href="#quote">طلب عرض سعر</a></li></ul>
+      </div>
+      <div>
+        <h4>السياسات</h4>
+        <ul><li><button data-open="terms">الشروط والأحكام</button></li><li><button data-open="privacy">سياسة الخصوصية</button></li><li><button data-open="warranty">سياسة الضمان</button></li></ul>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <ul><li><a data-wa href="#"><span class="ltr" data-phone-text></span></a></li><li><a data-mail href="#" data-email-text></a></li><li data-address-text></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>جميع الحقوق محفوظة © <span id="year">2026</span> مؤسسة بندر عنبر مشعل العنزي للمقاولات العامة</span>
+      <span>الرقم الوطني الموحد: 7039961516</span>
+    </div>
+  </div>
+</footer>
+
+<a data-wa href="#" class="wa-float" aria-label="تواصل عبر واتساب">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.2 1.4z"/></svg>
+</a>
+<button class="to-top" id="toTop" aria-label="العودة للأعلى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<dialog id="terms">
+  <div class="modal-head"><h3>الشروط والأحكام</h3><button data-close aria-label="إغلاق">×</button></div>
+  <div class="modal-body">
+    <p class="upd">آخر تحديث: ديسمبر 2026</p>
+    <p>تنظّم هذه الشروط استخدام الموقع وطلب خدمات مؤسسة بندر عنبر مشعل العنزي للمقاولات العامة (الرقم الوطني الموحد 7039961516).</p>
+    <h4>1. عروض الأسعار</h4><p>عروض الأسعار المقدمة سارية للمدة المذكورة فيها، وتعتمد على المخططات والمواصفات المقدمة من العميل، وأي تعديل عليها قد يغيّر التكلفة.</p>
+    <h4>2. العقود</h4><p>يُحدَّد نطاق العمل، والمدة، وجدول الدفعات، والضمانات في عقد مكتوب يوقّعه الطرفان، ويكون هو المرجع عند أي خلاف.</p>
+    <h4>3. التزامات العميل</h4><ul><li>تقديم المخططات المعتمدة ورخصة البناء عند الحاجة.</li><li>تمكين فريق العمل من الوصول إلى الموقع.</li><li>سداد الدفعات وفق مراحل الإنجاز المتفق عليها.</li></ul>
+    <h4>4. أوامر التغيير</h4><p>أي أعمال إضافية أو تعديلات خارج نطاق العقد تُوثَّق كتابياً ويُتفق على تكلفتها ومدتها قبل التنفيذ.</p>
+    <h4>5. النظام الحاكم</h4><p>تخضع هذه الشروط والعقود لأنظمة المملكة العربية السعودية.</p>
+  </div>
+</dialog>
+<dialog id="privacy">
+  <div class="modal-head"><h3>سياسة الخصوصية</h3><button data-close aria-label="إغلاق">×</button></div>
+  <div class="modal-body">
+    <p class="upd">آخر تحديث: ديسمبر 2026</p>
+    <h4>البيانات التي نجمعها</h4><p>الاسم، ورقم الجوال، والبريد الإلكتروني، وموقع المشروع وتفاصيله التي تقدمها عند طلب عرض السعر.</p>
+    <h4>استخدام البيانات</h4><p>نستخدم بياناتك فقط للتواصل معك، وإعداد عروض الأسعار، وتنفيذ العقد، والوفاء بالمتطلبات النظامية.</p>
+    <h4>حماية البيانات</h4><p>لا نبيع بياناتك ولا نشاركها مع أي طرف ثالث إلا بما يقتضيه تنفيذ المشروع أو النظام، ونحتفظ بها المدة اللازمة فقط، وفق نظام حماية البيانات الشخصية.</p>
+    <h4>حقوقك</h4><p>يحق لك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها بالتواصل معنا.</p>
+  </div>
+</dialog>
+<dialog id="warranty">
+  <div class="modal-head"><h3>سياسة الضمان</h3><button data-close aria-label="إغلاق">×</button></div>
+  <div class="modal-body">
+    <p class="upd">آخر تحديث: ديسمبر 2026</p>
+    <ul>
+      <li>نقدّم ضماناً مكتوباً على الأعمال المنفّذة، وتُحدَّد مدته لكل نوع عمل في العقد.</li>
+      <li>يشمل الضمان عيوب التنفيذ والمواد الموردة من المؤسسة.</li>
+      <li>لا يشمل الضمان الأضرار الناتجة عن سوء الاستخدام أو التعديلات من أطراف أخرى أو الكوارث الطبيعية.</li>
+      <li>تُعالَج بلاغات الضمان بزيارة للموقع خلال مدة مناسبة من استلام البلاغ.</li>
+    </ul>
+  </div>
+</dialog>
+
+<script>
+/* ===================================================================
+   بيانات التواصل — عدّلها هنا فقط وستتحدث في جميع أنحاء الصفحة
+   =================================================================== */
+const CONFIG = {
+  phone:   "966500000000",           // رقم الواتساب بالصيغة الدولية بدون +
+  phoneDisplay: "+966 50 000 0000",  // طريقة عرض الرقم
+  email:   "info@example.com",        // البريد الإلكتروني
+  address: "حائل – المملكة العربية السعودية" // العنوان
+};
+
+const waLink = m => `https://wa.me/${CONFIG.phone}${m ? "?text=" + encodeURIComponent(m) : ""}`;
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = waLink("السلام عليكم، أرغب في الاستفسار عن خدمات المقاولات."); a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll("[data-mail]").forEach(a => a.href = "mailto:" + CONFIG.email);
+document.querySelectorAll("[data-phone-text]").forEach(e => e.textContent = CONFIG.phoneDisplay);
+document.querySelectorAll("[data-email-text]").forEach(e => e.textContent = CONFIG.email);
+document.querySelectorAll("[data-address-text]").forEach(e => e.textContent = CONFIG.address);
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const nav = document.getElementById("nav"), toTop = document.getElementById("toTop"), links = document.getElementById("navLinks");
+document.getElementById("menuBtn").onclick = () => links.classList.toggle("open");
+links.querySelectorAll("a").forEach(a => a.onclick = () => links.classList.remove("open"));
+const sections = [...document.querySelectorAll("section[id]")];
+addEventListener("scroll", () => {
+  const y = scrollY;
+  nav.classList.toggle("scrolled", y > 30);
+  toTop.classList.toggle("show", y > 600);
+  let cur = "home";
+  sections.forEach(s => { if (y >= s.offsetTop - 140) cur = s.id; });
+  links.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
+}, { passive: true });
+toTop.onclick = () => scrollTo({ top: 0 });
+
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  en.target.classList.add("in");
+  en.target.querySelectorAll("[data-count]").forEach(countUp);
+  io.unobserve(en.target);
+}), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + "ms"; io.observe(el); });
+function countUp(el) {
+  const target = +el.dataset.count, suffix = el.dataset.suffix || "", t0 = performance.now();
+  const step = t => {
+    const p = Math.min((t - t0) / 1400, 1);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString("ar-SA") + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+document.querySelectorAll("[data-service]").forEach(b => b.addEventListener("click", () => {
+  document.getElementById("qService").value = b.dataset.service;
+}));
+
+document.querySelectorAll("[data-open]").forEach(el => el.addEventListener("click", e => {
+  e.preventDefault(); document.getElementById(el.dataset.open).showModal();
+}));
+document.querySelectorAll("dialog").forEach(d => {
+  d.querySelector("[data-close]").onclick = () => d.close();
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });
+});
+
+document.getElementById("quoteForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const hint = document.getElementById("qHint");
+  const phone = v("qPhone").replace(/\s/g, "");
+  const err = t => { hint.textContent = t; hint.style.color = "#dc2626"; };
+  if (!v("qName") || !v("qService") || !v("qCity") || !v("qDesc")) return err("فضلاً أكمل الحقول المطلوبة.");
+  if (!/^(05|9665|\+9665)\d{8}$/.test(phone)) return err("فضلاً أدخل رقم جوال سعودي صحيح.");
+  if (!document.getElementById("qAgree").checked) return err("فضلاً وافق على الشروط وسياسة الخصوصية للمتابعة.");
+  const msg = `السلام عليكم، أرغب في طلب عرض سعر:\n\n• الاسم: ${v("qName")}\n• الجوال: ${phone}\n• الخدمة: ${v("qService")}\n• نوع المشروع: ${v("qType") || "—"}\n• الموقع: ${v("qCity")}\n• المساحة: ${v("qArea") ? v("qArea") + " م²" : "—"}\n• التفاصيل: ${v("qDesc")}`;
+  window.open(waLink(msg), "_blank");
+  hint.textContent = "تم تجهيز طلبك ✓ أكمل الإرسال من واتساب.";
+  hint.style.color = "#16a34a";
+  e.target.reset();
+});
+</script>
+</body>
+</html>
